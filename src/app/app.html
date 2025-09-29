@@ -1,1 +1,5 @@
-<router-outlet></router-outlet>
+<app-header *ngIf="isAuthenticated"></app-header>
+<main class="main-content" [class.auth-page]="!isAuthenticated">
+  <router-outlet></router-outlet>
+</main>
+<app-footer *ngIf="isAuthenticated"></app-footer>

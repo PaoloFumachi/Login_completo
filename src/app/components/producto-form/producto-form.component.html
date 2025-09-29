@@ -1,0 +1,160 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon class="title-icon">{{ isEditMode ? 'edit' : 'inventory_2' }}</mat-icon>
+  {{ isEditMode ? 'Editar' : 'Agregar' }} Producto
+</h2>
+
+<mat-dialog-content>
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <span>{{ isEditMode ? 'Actualizando producto...' : 'Guardando producto...' }}</span>
+  </div>
+
+  <form [formGroup]="productForm" class="product-form">
+    <!-- Información Básica -->
+    <div class="form-section">
+      <h3 class="section-title">Información Básica</h3>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Nombre del Producto</mat-label>
+          <input matInput formControlName="nombre" required />
+          <mat-icon matSuffix>inventory_2</mat-icon>
+          <mat-error *ngIf="productForm.get('nombre')?.hasError('required')">
+            El nombre es requerido
+          </mat-error>
+          <mat-error *ngIf="productForm.get('nombre')?.hasError('minlength')">
+            El nombre debe tener al menos 2 caracteres
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Categoría Principal</mat-label>
+          <mat-select formControlName="categoriaId" (selectionChange)="onCategoriaChange($event.value)" required>
+            <mat-option value="">Seleccione una categoría</mat-option>
+            <mat-option *ngFor="let categoria of categorias" [value]="categoria.id">
+              {{ categoria.nombre }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="productForm.get('categoriaId')?.hasError('required')">
+            La categoría es requerida
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Subcategorías (si existen) -->
+      <div class="form-row" *ngIf="subcategorias.length > 0">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Subcategoría</mat-label>
+          <mat-select formControlName="categoriaId" required>
+            <mat-option value="">Seleccione una subcategoría</mat-option>
+            <mat-option *ngFor="let subcategoria of subcategorias" [value]="subcategoria.id">
+              {{ subcategoria.nombre }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <div class="form-field"></div> <!-- Espacio vacío para alineación -->
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Precio (S/)</mat-label>
+          <input 
+            matInput 
+            formControlName="precio" 
+            required 
+            type="number" 
+            step="0.01" 
+            min="0"
+            (input)="onPrecioInput($event)"
+          />
+          <mat-icon matSuffix>attach_money</mat-icon>
+          <mat-error *ngIf="productForm.get('precio')?.hasError('required')">
+            El precio es requerido
+          </mat-error>
+          <mat-error *ngIf="productForm.get('precio')?.hasError('min')">
+            El precio debe ser mayor o igual a 0
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Cantidad en Stock</mat-label>
+          <input matInput formControlName="cantidad" required type="number" min="0" />
+          <mat-icon matSuffix>numbers</mat-icon>
+          <mat-error *ngIf="productForm.get('cantidad')?.hasError('required')">
+            La cantidad es requerida
+          </mat-error>
+          <mat-error *ngIf="productForm.get('cantidad')?.hasError('min')">
+            La cantidad debe ser mayor o igual a 0
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Información Adicional -->
+    <div class="form-section">
+      <h3 class="section-title">Información Adicional</h3>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field-full">
+          <mat-label>Descripción del Producto</mat-label>
+          <textarea 
+            matInput 
+            formControlName="descripcion" 
+            required 
+            rows="3"
+            placeholder="Describe las características, especificaciones y beneficios del producto..."
+          ></textarea>
+          <mat-error *ngIf="productForm.get('descripcion')?.hasError('required')">
+            La descripción es requerida
+          </mat-error>
+          <mat-error *ngIf="productForm.get('descripcion')?.hasError('minlength')">
+            La descripción debe tener al menos 10 caracteres
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Proveedor</mat-label>
+          <mat-select formControlName="proveedorId" required>
+            <mat-option value="">Seleccione un proveedor</mat-option>
+            <mat-option *ngFor="let proveedor of proveedores" [value]="proveedor.id">
+              {{ proveedor.nombre }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matSuffix>local_shipping</mat-icon>
+          <mat-error *ngIf="productForm.get('proveedorId')?.hasError('required')">
+            El proveedor es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Nivel de Stock</mat-label>
+          <mat-select formControlName="stock" required>
+            <mat-option value="">Seleccione un nivel</mat-option>
+            <mat-option *ngFor="let nivel of nivelesStock" [value]="nivel">
+              {{ nivel }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="productForm.get('stock')?.hasError('required')">
+            El nivel de stock es requerido
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" class="cancel-button">Cancelar</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="productForm.invalid || isLoading"
+    class="submit-button"
+  >
+    <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+    {{ isEditMode ? 'Actualizar' : 'Guardar' }} Producto
+  </button>
+</mat-dialog-actions>

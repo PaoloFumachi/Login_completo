@@ -1,11 +1,28 @@
 {
-  "personas": [
+  "usuarios": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "email": "admin@paolosis.com",
+      "nombre": "Administrador",
+      "rol": "admin"
+    },
+    {
+      "id": 2,
+      "username": "usuario",
+      "password": "user123",
+      "email": "usuario@paolosis.com",
+      "nombre": "Usuario Regular",
+      "rol": "user"
+    }
+  ], "personas": [
     {
       "nombre": "Juan",
       "apellidos": "Perez",
       "dni": "71390300",
       "correo": "juan.perez@example.com",
-      "telefono": "987654321",
+      "telefono": "987654322",
       "direccion": "AV CENTENARIO 1211",
       "paisId": "1",
       "departamentoId": "1",
@@ -19,7 +36,7 @@
       "apellidos": "Vargas Tejada",
       "dni": "15963528",
       "correo": "karla@gmail.com",
-      "telefono": "930152563",
+      "telefono": "930152564",
       "direccion": "av. centenario 530",
       "paisId": "1",
       "departamentoId": "1",
@@ -38,7 +55,7 @@
       "paisId": "1",
       "departamentoId": "1",
       "provinciaId": "1",
-      "distritoId": "1",
+      "distritoId": "3",
       "coordenadas": "-8.3786496,-74.5454599",
       "id": "e461"
     },
@@ -57,7 +74,6 @@
       "id": "b33e"
     }
   ],
-  
   "paises": [
     {
       "id": "1",
@@ -188,6 +204,127 @@
       "id": "15",
       "nombre": "Machu Picchu",
       "provinciaId": 6
+    }
+  ],
+  "productos": [
+    {
+      "nombre": "Laptop HP Pavilion",
+      "categoriaId": "1.1",
+      "precio": "2500.00",
+      "descripcion": "Laptop HP Pavilion con 8GB RAM, 256GB SSD",
+      "cantidad": "50",
+      "proveedorId": "3",
+      "stock": "Alto",
+      "id": "1"
+    },
+    {
+      "nombre": "Mouse Inalámbrico",
+      "categoriaId": "1.1",
+      "precio": "45.90",
+      "descripcion": "Mouse inalámbrico ergonómico",
+      "cantidad": "100",
+      "proveedorId": "3",
+      "stock": "Medio",
+      "id": "2"
+    },
+    {
+      "id": "3",
+      "nombre": "Teclado Mecánico",
+      "categoriaId": "1.2",
+      "precio": "120.00",
+      "descripcion": "Teclado mecánico RGB",
+      "cantidad": "25",
+      "proveedor": "Redragon",
+      "stock": "Bajo"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "1",
+      "nombre": "Tecnología",
+      "tipo": "categoria"
+    },
+    {
+      "id": "1.1",
+      "nombre": "Computadoras",
+      "categoriaPadreId": "1",
+      "tipo": "subcategoria"
+    },
+    {
+      "id": "1.2",
+      "nombre": "Periféricos",
+      "categoriaPadreId": "1",
+      "tipo": "subcategoria"
+    },
+    {
+      "id": "1.3",
+      "nombre": "Componentes",
+      "categoriaPadreId": "1",
+      "tipo": "subcategoria"
+    },
+    {
+      "id": "2",
+      "nombre": "Electrodomésticos",
+      "tipo": "categoria"
+    },
+    {
+      "id": "2.1",
+      "nombre": "Refrigeración",
+      "categoriaPadreId": "2",
+      "tipo": "subcategoria"
+    },
+    {
+      "id": "2.2",
+      "nombre": "Línea Blanca",
+      "categoriaPadreId": "2",
+      "tipo": "subcategoria"
+    },
+    {
+      "id": "3",
+      "nombre": "Hogar y Muebles",
+      "tipo": "categoria"
+    },
+    {
+      "id": "4",
+      "nombre": "Deportes",
+      "tipo": "categoria"
+    },
+    {
+      "id": "5",
+      "nombre": "Ropa y Accesorios",
+      "tipo": "categoria"
+    }
+  ],
+  "proveedores": [
+    {
+      "id": "1",
+      "nombre": "HP Perú",
+      "contacto": "contacto@hp.com.pe",
+      "telefono": "01-1234567"
+    },
+    {
+      "id": "2",
+      "nombre": "Logitech",
+      "contacto": "ventas@logitech.com",
+      "telefono": "01-2345678"
+    },
+    {
+      "id": "3",
+      "nombre": "Redragon",
+      "contacto": "info@redragon.com",
+      "telefono": "01-3456789"
+    },
+    {
+      "id": "4",
+      "nombre": "Samsung Perú",
+      "contacto": "ventas@samsung.com.pe",
+      "telefono": "01-4567890"
+    },
+    {
+      "id": "5",
+      "nombre": "LG Electronics",
+      "contacto": "contacto@lg.com.pe",
+      "telefono": "01-5678901"
     }
   ]
 }

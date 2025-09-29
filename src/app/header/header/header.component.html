@@ -1,0 +1,18 @@
+<header class="app-header">
+  <div class="logo" routerLink="/personas" style="cursor: pointer;">
+    <mat-icon>people</mat-icon>
+    <span>PaoloSis</span>
+  </div>
+  <nav class="nav-links">
+    <a routerLink="/personas" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+    <a routerLink="/personas" routerLinkActive="active">Personas</a>
+    <a routerLink="/productos" routerLinkActive="active">Productos</a>
+    <a routerLink="/about" routerLinkActive="active">Acerca de</a>
+  </nav>
+  <div class="user-section">
+    <span class="welcome-text">Bienvenido, {{ currentUser?.nombre }}</span>
+    <button mat-icon-button color="warn" (click)="logout()" matTooltip="Cerrar Sesión">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</header>

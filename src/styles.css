@@ -85,10 +85,11 @@ html, body {
   background: #555;
 }
 
-/* Mejorar la apariencia de los modales */
+/* MODALES - REGLAS CORREGIDAS */
+/* Solo aplicar border-radius al surface, no overflow hidden que corte contenido */
 .mat-mdc-dialog-container .mdc-dialog__surface {
   border-radius: 12px !important;
-  overflow: hidden !important;
+  /* REMOVER overflow: hidden que causa problemas */
 }
 
 /* Asegurar que los modales tengan la altura correcta */
@@ -96,9 +97,11 @@ html, body {
   max-height: 90vh !important;
 }
 
-/* Prevenir overflow en modales */
+/* CORREGIR: Permitir scroll en el contenido del modal */
 .mat-mdc-dialog-content {
-  overflow: hidden !important;
+  /* REMOVER overflow: hidden que causa problemas */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
 }
 
 /* Ajustar el overlay para modales altos */
@@ -107,7 +110,8 @@ html, body {
   justify-content: center !important;
 }
 
-/* Estilos específicos para el modal de formulario de persona */
+/* REMOVER o COMENTAR estas reglas problemáticas */
+/*
 .person-form-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
   border-radius: 12px !important;
   overflow: hidden !important;
@@ -118,9 +122,10 @@ html, body {
   padding: 0 !important;
   margin: 0 !important;
 }
+*/
 
 /* Asegurar que el modal ocupe toda la altura disponible */
-.cdk-overlay-pane.person-form-dialog {
+.cdk-overlay-pane {
   max-width: 95vw !important;
   max-height: 95vh !important;
 }
@@ -131,11 +136,10 @@ html, body {
   justify-content: center !important;
 }
 
-/* Prevenir scrollbars no deseados */
-.mat-mdc-dialog-container {
+/* REMOVER esta regla problemática */
+/* .mat-mdc-dialog-container {
   overflow: hidden !important;
-}
-
+} */
 
 /* Snackbars personalizados */
 .success-snackbar {
@@ -188,4 +192,50 @@ html, body {
     font-size: 12px;
     margin: 8px;
   }
+}
+
+/* REMOVER o COMENTAR estas reglas duplicadas/problemáticas */
+/*
+.person-form-dialog .mat-dialog-container {
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+}
+*/
+
+/* Snackbars personalizados */
+.success-snackbar {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  border-radius: 8px;
+  margin-top: 70px;
+}
+
+.error-snackbar {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+  border-radius: 8px;
+  margin-top: 70px;
+}
+
+/* REGLAS NUEVAS PARA ASEGURAR TÍTULOS VISIBLES */
+.mat-mdc-dialog-title {
+  display: flex !important;
+  align-items: center !important;
+  padding: 20px 24px !important;
+  margin: 0 !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+}
+
+/* Asegurar que el título del diálogo no sea cortado */
+.mdc-dialog__title {
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
 }
